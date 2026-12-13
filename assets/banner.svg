@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" width="900" height="280" role="img" aria-label="Dimas Rangga, software engineer. A cat sits on a ringed planet under twinkling stars.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24273a"/>
+      <stop offset="1" stop-color="#181926"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8aadf4" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#8aadf4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8aadf4"/><stop offset=".5" stop-color="#c6a0f6"/><stop offset="1" stop-color="#f5bde6"/>
+    </linearGradient>
+    <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a6da95" stop-opacity="0"/><stop offset=".35" stop-color="#8bd5ca" stop-opacity=".22"/>
+      <stop offset=".7" stop-color="#c6a0f6" stop-opacity=".22"/><stop offset="1" stop-color="#f5bde6" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="front"><rect x="0" y="0" width="900" height="198"/></clipPath>
+    <style>
+      .star { fill: #cad3f5; animation: tw 3s ease-in-out infinite; }
+      .s2 { animation-delay: -1s; } .s3 { animation-delay: -2s; }
+      @keyframes tw { 0%,100% { opacity: .2 } 50% { opacity: 1 } }
+      .tail { transform-origin: 36px 55px; animation: wag 2.4s ease-in-out infinite; }
+      @keyframes wag { 0%,100% { transform: rotate(0) } 50% { transform: rotate(-9deg) } }
+      .float { animation: bob 6s ease-in-out infinite; }
+      @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+      .name { font: 700 46px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: url(#nm); }
+      .shoot { animation: sh 7s linear infinite; opacity: 0 }
+      @keyframes sh { 0% { opacity: 0; transform: translate(0,0) } 4% { opacity: 1 } 14% { opacity: 0; transform: translate(260px,110px) } 100% { opacity: 0; transform: translate(260px,110px) } }
+      .wave { animation: wv 9s ease-in-out infinite; }
+      @keyframes wv { 0%,100% { transform: translateY(0) } 50% { transform: translateY(8px) } }
+      .sub { font: 400 18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #a5adcb; }
+      .acc { fill: #8aadf4; }
+      @media (prefers-reduced-motion: reduce) { .star, .tail, .float, .shoot, .wave { animation: none } }
+    </style>
+  </defs>
+
+  <rect width="900" height="280" fill="url(#sky)"/>
+
+  <!-- aurora -->
+  <path class="wave" d="M0 60 C 150 20 300 110 450 60 S 750 20 900 70 L900 120 C 750 70 600 150 450 110 S 150 70 0 120 Z" fill="url(#aur)"/>
+  <!-- peach moon + shooting star -->
+  <mask id="cr"><rect x="490" y="30" width="60" height="60" fill="#fff"/><circle cx="527" cy="55" r="16" fill="#000"/></mask><circle cx="520" cy="60" r="16" fill="#f5a97f" mask="url(#cr)"/>
+  <g class="shoot"><line x1="250" y1="30" x2="215" y2="14" stroke="#f5bde6" stroke-width="2" stroke-linecap="round"/><circle cx="252" cy="31" r="2.5" fill="#fff"/></g>
+  <!-- stars -->
+  <g>
+    <circle class="star" cx="60" cy="40" r="1.6"/>
+    <circle class="star s2" cx="140" cy="95" r="1.2"/>
+    <circle class="star s3" cx="230" cy="30" r="1.8"/>
+    <circle class="star" cx="330" cy="70" r="1.2"/>
+    <circle class="star s2" cx="470" cy="28" r="1.5"/>
+    <circle class="star s3" cx="540" cy="110" r="1.2"/>
+    <circle class="star" cx="610" cy="50" r="1.8"/>
+    <circle class="star s2" cx="700" cy="22" r="1.2"/>
+    <circle class="star s3" cx="40" cy="170" r="1.4"/>
+    <circle class="star" cx="300" cy="240" r="1.2"/>
+    <circle class="star s2" cx="450" cy="256" r="1.6"/>
+    <circle class="star s3" cx="860" cy="60" r="1.5"/>
+    <circle class="star" cx="780" cy="130" r="1.2"/>
+  </g>
+
+  <!-- ringed planet, with the cat sitting on top -->
+  <g class="float">
+    <circle cx="730" cy="150" r="130" fill="url(#glow)"/>
+    <!-- back half of the ring -->
+    <ellipse cx="730" cy="150" rx="118" ry="26" fill="none" stroke="#c6a0f6" stroke-width="5" opacity=".55" transform="rotate(-14 730 150)"/>
+    <circle cx="730" cy="150" r="64" fill="#8aadf4"/>
+    <circle cx="712" cy="132" r="64" fill="#b7bdf8" opacity=".25" clip-path="circle(64px at 730px 150px)"/>
+    <ellipse cx="750" cy="172" rx="22" ry="7" fill="#7dc4e4" opacity=".6"/>
+    <ellipse cx="708" cy="148" rx="14" ry="4.5" fill="#7dc4e4" opacity=".5"/>
+    <!-- front half of the ring -->
+    <path d="M612 163 A118 26 0 0 0 848 137" fill="none" stroke="#c6a0f6" stroke-width="5" transform="rotate(-14 730 150)" opacity=".95"/>
+    <!-- Jiji-style cat, 56x58 units, scaled 1.1 and sat on the planet's top edge -->
+    <g transform="translate(704 31) scale(1.1)" fill="#cad3f5" stroke="none">
+      <path d="M19 58 C 13 58 14 44 18 34 C 19 31 21 29 22 29 L30 29 C 31 29 33 31 34 34 C 40 43 40 58 34 58 Z"/>
+      <ellipse cx="26" cy="20" rx="12.5" ry="10.5"/>
+      <path d="M15.5 17 L15 5.5 L23 11.5 Z"/>
+      <path d="M29 11.5 L37 5.5 L36.5 17 Z"/>
+      <g transform="rotate(6 20.5 20)"><circle cx="20.5" cy="20" r="3.2" fill="#c6f0d5" stroke="#181926" stroke-width=".7"/><ellipse cx="20.5" cy="20.2" rx="1.1" ry="2" fill="#181926"/><circle cx="21.5" cy="18.8" r=".7" fill="#fff"/></g>
+      <g transform="rotate(-6 31.5 20)"><circle cx="31.5" cy="20" r="3.2" fill="#c6f0d5" stroke="#181926" stroke-width=".7"/><ellipse cx="31.5" cy="20.2" rx="1.1" ry="2" fill="#181926"/><circle cx="32.5" cy="18.8" r=".7" fill="#fff"/></g>
+      <path d="M25 24.2 L27 24.2 L26 25.5 Z" fill="#f5bde6"/>
+      <path class="tail" d="M36 55 C 48 57 52 47 47.5 39 C 45.5 35 48.5 32 52 33.5" fill="none" stroke="#cad3f5" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- text -->
+  <text class="sub" x="56" y="96"><tspan class="acc">&gt;</tspan> hello, world. i'm</text>
+  <text class="name" x="56" y="148">Dimas Rangga</text>
+  <text class="sub" x="56" y="186">software engineer · Surabaya, Indonesia</text>
+  <text class="sub" x="56" y="218"><tspan fill="#c6a0f6">Kotlin</tspan><tspan> · </tspan><tspan fill="#f5a97f">Swift</tspan><tspan> · </tspan><tspan fill="#8aadf4">TypeScript</tspan><tspan> · </tspan><tspan fill="#ee99a0">Rust</tspan><tspan> · </tspan><tspan fill="#8bd5ca">Go</tspan><tspan> · </tspan><tspan fill="#a6da95">Nix</tspan></text>
+</svg>
