@@ -36,9 +36,3 @@ I build mobile apps, backend services and developer tools. These days that means
   <img alt="Contribution graph with a snake eating the squares" src="https://raw.githubusercontent.com/derangga/derangga/output/snake.svg">
 </picture>
 </div>
-
-<div align="center">
-
-🐈 *Jiji says hi.*
-
-</div>
